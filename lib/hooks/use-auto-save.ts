@@ -17,7 +17,7 @@ const SAVE_DURATION = 300 // Save indicator duration
 export function useAutoSave() {
   const hasUnsavedChanges = useResumeStore((state) => state.hasUnsavedChanges)
   const markSaved = useResumeStore((state) => state.markSaved)
-  const timeoutRef = useRef<NodeJS.Timeout>()
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
     // Clear existing timeout

@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 import { Minus, Plus, Type } from 'lucide-react'
+import type { FontFamily } from '@/types/resume'
 
 /**
  * Available professional fonts
@@ -31,7 +32,7 @@ export function FontSelector() {
   const { theme, updateTheme } = useResumeStore()
 
   const handleFontChange = (fontFamily: string) => {
-    updateTheme({ fontFamily })
+    updateTheme({ fontFamily: fontFamily as FontFamily })
   }
 
   const handleSizeChange = (delta: number) => {

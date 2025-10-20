@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Check, AlignLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import type { SpacingPreset } from '@/types/resume'
 
 /**
  * Spacing presets for layout control
@@ -48,7 +49,7 @@ export function SpacingControls() {
   const { theme, updateTheme } = useResumeStore()
 
   const handleSpacingChange = (spacing: string) => {
-    updateTheme({ spacing })
+    updateTheme({ spacing: spacing as SpacingPreset })
   }
 
   const currentPreset = SPACING_PRESETS.find((p) => p.value === theme.spacing) || SPACING_PRESETS[1]

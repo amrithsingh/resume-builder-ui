@@ -8,7 +8,6 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useResumeStore } from '@/lib/store/resume-store'
 import { educationSchema } from '@/lib/validations/resume-schema'
-import type { EducationFormData } from '@/lib/validations/resume-schema'
 import type { Education } from '@/types/resume'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -16,6 +15,19 @@ import { Label } from '@/components/ui/label'
 import { Card } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Plus, Pencil, Trash2, GripVertical, GraduationCap } from 'lucide-react'
+
+// Custom form data type to handle optional arrays
+type EducationFormData = {
+  id: string
+  institution: string
+  degree: string
+  field: string
+  location?: string
+  graduationDate: string
+  gpa?: number
+  honors?: string[]
+  coursework?: string[]
+}
 
 export function EducationEditor() {
   const education = useResumeStore((state) => state.education)
@@ -170,7 +182,11 @@ function EducationForm({
     formState: { errors },
   } = useForm<EducationFormData>({
     resolver: zodResolver(educationSchema),
-    defaultValues: editingEdu || {
+    defaultValues: editingEdu ? {
+      ...editingEdu,
+      honors: editingEdu.honors || [],
+      coursework: editingEdu.coursework || [],
+    } : {
       id: '',
       institution: '',
       degree: '',
@@ -189,7 +205,8 @@ function EducationForm({
   const onSubmit = (data: EducationFormData) => {
     const eduData = {
       ...data,
-      honors,
+      honors: honors || [],
+      coursework: data.coursework || [],
       gpa: data.gpa ? Number(data.gpa) : undefined,
     }
 

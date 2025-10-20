@@ -8,7 +8,6 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useResumeStore } from '@/lib/store/resume-store'
 import { experienceSchema } from '@/lib/validations/resume-schema'
-import type { ExperienceFormData } from '@/lib/validations/resume-schema'
 import type { Experience } from '@/types/resume'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -18,6 +17,19 @@ import { Card } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Plus, Pencil, Trash2, GripVertical, Briefcase } from 'lucide-react'
 import { cn } from '@/lib/utils'
+
+// Custom form data type to handle optional fields
+type ExperienceFormData = {
+  id: string
+  company: string
+  position: string
+  location?: string
+  startDate: string
+  endDate: string
+  current?: boolean
+  highlights?: string[]
+  description?: string
+}
 
 export function ExperienceEditor() {
   const experience = useResumeStore((state) => state.experience)
@@ -179,7 +191,11 @@ function ExperienceForm({
     setValue,
   } = useForm<ExperienceFormData>({
     resolver: zodResolver(experienceSchema),
-    defaultValues: editingExp || {
+    defaultValues: editingExp ? {
+      ...editingExp,
+      current: editingExp.current || false,
+      highlights: editingExp.highlights || [],
+    } : {
       id: '',
       company: '',
       position: '',
@@ -200,6 +216,7 @@ function ExperienceForm({
     const expData = {
       ...data,
       highlights,
+      current: data.current || false,
       endDate: data.current ? 'Present' : data.endDate,
     }
 

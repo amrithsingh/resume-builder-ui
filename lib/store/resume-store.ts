@@ -18,6 +18,7 @@ import type {
   ThemeConfig,
   SectionConfig,
   AppState,
+  SectionType,
 } from '@/types/resume'
 
 /**
@@ -71,7 +72,7 @@ interface ResumeState extends Resume, AppState {
   // Actions - App State
   setCurrentView: (view: 'edit' | 'preview') => void
   setZoomLevel: (level: number) => void
-  setActiveSection: (section: string | null) => void
+  setActiveSection: (section: SectionType | null) => void
   markSaved: () => void
   markUnsaved: () => void
 
