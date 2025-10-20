@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  /* Mocha Mousse (Pantone 2025) */
+  --color-mocha-50: #FAF8F6;
+  --color-mocha-100: #F5F1ED;
+  --color-mocha-200: #E8DFD6;
+  --color-mocha-300: #D4C4B7;
+  --color-mocha-400: #B8A79A;
+  --color-mocha-500: #6B5B4F;
+  --color-mocha-600: #57483E;
+  --color-mocha-700: #433831;
+  --color-mocha-800: #2F2823;
+  --color-mocha-900: #1B1816;
+
+  /* Digital Lavender Palette */
+  --color-lavender-50: #F5F3FF;
+  --color-lavender-100: #EDE9FE;
+  --color-lavender-200: #DDD6FE;
+  --color-lavender-300: #C4B5FD;
+  --color-lavender-400: #A78BFA;
+  --color-lavender-500: #8B5CF6;
+  --color-lavender-600: #7C3AED;
+  --color-lavender-700: #6D28D9;
+  --color-lavender-800: #5B21B6;
+  --color-lavender-900: #4C1D95;
+
+  /* ShadCN UI base colors - Modern vibrant theme */
+  --color-background: 220 17% 97%;
+  --color-foreground: 222.2 47% 11%;
+
+  --color-card: 0 0% 100%;
+  --color-card-foreground: 222.2 47% 11%;
+
+  --color-popover: 0 0% 100%;
+  --color-popover-foreground: 222.2 47% 11%;
+
+  --color-primary: 262 83% 58%;
+  --color-primary-foreground: 0 0% 100%;
+
+  --color-secondary: 214 95% 93%;
+  --color-secondary-foreground: 222.2 47% 11%;
+
+  --color-muted: 220 14% 96%;
+  --color-muted-foreground: 215 16% 47%;
+
+  --color-accent: 330 81% 60%;
+  --color-accent-foreground: 0 0% 100%;
+
+  --color-destructive: 0 84% 60%;
+  --color-destructive-foreground: 0 0% 98%;
+
+  --color-border: 214 32% 91%;
+  --color-input: 214 32% 91%;
+  --color-ring: 262 83% 58%;
+
+  --color-success: 142 76% 36%;
+  --color-success-foreground: 0 0% 100%;
+
+  --color-warning: 38 92% 50%;
+  --color-warning-foreground: 0 0% 100%;
+
+  --color-info: 199 89% 48%;
+  --color-info-foreground: 0 0% 100%;
+
+  /* Border radius */
+  --radius: 0.5rem;
+
+  /* Typography - Font family variables */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
